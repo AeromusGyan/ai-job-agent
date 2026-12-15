@@ -1,0 +1,13 @@
+Dear Hiring Team,
+
+I am excited to apply for the Full Stack / Applied AI Engineer role. I bring 3.5+ years of industry experience (4.5+ years hands-on) building production web applications across Angular, React.js, TypeScript, Node.js, NestJS, Java Spring Boot, PostgreSQL, and MySQL, alongside hands-on AI workflow integrations using OpenAI and Google Gemini APIs.
+
+In my current role at Elite Mindz Pvt. Ltd., I build multi-tenant SaaS ERP/CRM modules and have integrated OpenAI and Gemini APIs to automate document parsing and reduce manual enterprise data entry. Across my prior roles and founded platforms (including Sciaku E-Learning and CRM Software), I have improved API performance by up to 30%, deployed 10+ production systems on AWS, GCP, and Docker, and built responsive frontend architectures with TypeScript, RxJS, NgXS, and React.
+
+With a 30-day notice period and strong enthusiasm for building practical AI-enabled full-stack products, I would welcome the chance to contribute to your team.
+
+Best regards,
+Gyan Prakash
++91 79850 79740 | codergyanprakash@gmail.com
+LinkedIn: https://www.linkedin.com/in/gyankaknowledge
+Portfolio: https://gyanport.netlify.app

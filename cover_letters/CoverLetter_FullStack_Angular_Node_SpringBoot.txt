@@ -1,0 +1,13 @@
+Dear Hiring Team,
+
+I am writing to express my strong interest in the Full Stack Software Engineer position. With 3.5+ years of industry experience (4.5+ years hands-on) building scalable enterprise and SaaS applications, my core expertise aligns closely with Angular (10-18+), Node.js / NestJS, Java Spring Boot, and relational databases (MySQL and PostgreSQL).
+
+At Elite Mindz Pvt. Ltd., I am developing a multi-tenant SaaS ERP/CRM platform using Angular 18+, Spring Boot, Node.js, NestJS, MySQL, PostgreSQL, Redis, and RabbitMQ across HRMS, Procurement, Expense Management, Sales CRM, and Inventory modules. I also engineered a multi-tenant RBAC authorization layer and integrated OpenAI and Gemini APIs to automate enterprise document processing. Previously, at Chaffer Business Solutions, Oreation Technology, and Getege EdTech, I built high-traffic travel booking, e-commerce, and e-learning platforms—improving API response times by 20-30%, integrating Razorpay and Google Maps APIs, and deploying production workloads on AWS EC2 with Docker and Nginx.
+
+I am available within a 30-day notice period and open to Remote, Hybrid, or On-site opportunities across Delhi NCR, Bengaluru, Pune, Hyderabad, Chennai, Chandigarh, and Lucknow. Thank you for considering my application—I look forward to discussing how I can contribute to your engineering team.
+
+Best regards,
+Gyan Prakash
++91 79850 79740 | codergyanprakash@gmail.com
+LinkedIn: https://www.linkedin.com/in/gyankaknowledge
+Portfolio: https://gyanport.netlify.app

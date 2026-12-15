@@ -25,7 +25,7 @@ def test_candidate_profile_and_resume_pdf():
     assert "Spring Boot" in skills
     assert "Node.js" in skills
 
-    pdf_info = resume_agent.parse_resume_pdf("e:/Practice/Jobs/Gyan_Prakash_Resume_v5.pdf")
+    pdf_info = resume_agent.parse_resume_pdf(str(Path(__file__).resolve().parent.parent / "Gyan_Prakash_Resume_v5.pdf"))
     assert pdf_info["char_count"] > 500
 
 

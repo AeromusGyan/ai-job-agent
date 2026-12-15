@@ -20,11 +20,11 @@
   },
   "skills": {
     "languages": ["JavaScript (ES6+)", "TypeScript", "Java", "Dart", "HTML5", "CSS3", "SQL"],
-    "frontend": ["Angular 10-18+", "RxJS", "NgRx", "NgXS", "Ionic", "Flutter", "Tailwind CSS", "Bootstrap", "PWA"],
-    "backend": ["Node.js", "Express.js", "NestJS", "Spring Boot", "Prisma", "REST APIs", "GraphQL", "WebSockets", "Redis", "RabbitMQ", "Kafka"],
-    "databases": ["MySQL", "MongoDB", "Mongoose", "Firebase Realtime DB", "Firestore"],
+    "frontend": ["Angular 10-18+", "RxJS", "NgRx", "NgXS", "React.js", "Ionic", "Flutter", "Tailwind CSS", "Bootstrap", "PWA"],
+    "backend": ["Node.js", "Express.js", "NestJS", "Spring Boot", "Microservices", "Hibernate/JPA", "Sequelize", "Prisma", "REST APIs", "GraphQL", "WebSockets", "Redis", "RabbitMQ", "Kafka"],
+    "databases": ["MySQL", "PostgreSQL", "MongoDB", "Mongoose", "Firebase Realtime DB", "Firestore"],
     "cloud_devops": ["AWS (EC2, SES, SNS)", "GCP (Cloud Functions)", "Firebase", "Docker", "Nginx", "CI/CD", "Jenkins"],
-    "tools_integrations": ["Git", "GitHub", "Jira", "Razorpay", "Stripe", "Google Maps API", "OpenAI API", "Gemini API"],
+    "tools_integrations": ["Git", "GitHub", "Jira", "Razorpay", "Stripe", "Google Maps API", "OpenAI API", "Gemini API", "RAG Integrations"],
     "methodologies": ["Agile (Scrum)", "SDLC", "Unit Testing", "Code Reviews", "RBAC"]
   },
   "work_experience": [
@@ -42,7 +42,7 @@
       ]
     },
     {
-      "role": "Full Stack Developer",
+      "role": "Full Stack Developer (Part-time / Remote)",
       "company": "Getege EdTech Pvt. Ltd.",
       "location": "Lucknow, India (Remote)",
       "start_date": "June 2024",
@@ -164,7 +164,7 @@
     "work_modes": ["Remote", "Hybrid", "On-site"],
     "preferred_locations": [
       "Delhi NCR", "New Delhi", "Noida", "Gurgaon", "Gurugram",
-      "Bengaluru", "Bangalore", "Hyderabad", "Pune", "Remote India", "Remote"
+      "Bengaluru", "Bangalore", "Hyderabad", "Pune", "Chennai", "Lucknow", "Chandigarh", "Remote India", "Remote"
     ],
     "company_preferences": [
       "Product-based companies",
@@ -174,9 +174,22 @@
       "Fintech companies",
       "Enterprise software companies"
     ],
+    "preferred_portals": [
+      "Naukri (Job Search, Recommended Jobs, Pro Nvites, Neo Pro Agent)",
+      "LinkedIn (Easy Apply, Connections, Recruiter Outreach, Profile Optimization)",
+      "Cutshort (Apply, Conversation Message Replies)",
+      "Wellfound (Startup & Remote Apply)",
+      "Instahyre",
+      "Indeed",
+      "Greenhouse / Lever / Ashby & Company Career Portals"
+    ],
     "resume_files": {
-      "default": "e:/Practice/Jobs/Gyan_Prakash_Resume_v5.pdf",
-      "tex_source": "e:/Practice/Jobs/main.tex"
+      "default": "Gyan_Prakash_Resume_v5.pdf",
+      "tex_source": "main.tex",
+      "angular_node_springboot_pdf": "resumes/Gyan_Prakash_FullStack_Angular_Node_SpringBoot.pdf",
+      "angular_node_springboot_tex": "resumes/Gyan_Prakash_FullStack_Angular_Node_SpringBoot.tex",
+      "ai_rag_pdf": "resumes/Gyan_Prakash_FullStack_AI_RAG.pdf",
+      "ai_rag_tex": "resumes/Gyan_Prakash_FullStack_AI_RAG.tex"
     }
   }
 }

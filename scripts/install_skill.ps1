@@ -2,7 +2,8 @@
 $ErrorActionPreference = "Stop"
 
 $RepoRoot = Split-Path -Parent $PSScriptRoot
-$SourceSkill = Join-Path $RepoRoot ".agents\skills\job-search-agent\SKILL.md"
+$SourceSkillDir = Join-Path $RepoRoot ".agents\skills\job-search-agent"
+$SourceSkill = Join-Path $SourceSkillDir "SKILL.md"
 
 if (-not (Test-Path $SourceSkill)) {
     throw "Source skill not found at $SourceSkill"
@@ -15,8 +16,8 @@ $Targets = @(
 
 foreach ($dir in $Targets) {
     New-Item -ItemType Directory -Force -Path $dir | Out-Null
-    Copy-Item -Force $SourceSkill (Join-Path $dir "SKILL.md")
-    Write-Host "Installed skill to: $dir\SKILL.md" -ForegroundColor Green
+    Copy-Item -Force -Recurse (Join-Path $SourceSkillDir "*") $dir
+    Write-Host "Installed skill to: $dir" -ForegroundColor Green
 }
 
 Write-Host "`nDone! Available in both Antigravity and Claude Code globally and in this workspace." -ForegroundColor Cyan
