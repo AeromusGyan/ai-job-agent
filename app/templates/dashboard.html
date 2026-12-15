@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gyan Prakash - AI Job Agent Dashboard</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-slate-950 text-slate-100 min-h-screen font-sans">
+  <header class="border-b border-slate-800 bg-slate-900/80 backdrop-blur sticky top-0 z-10">
+    <div class="max-w-7xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+      <div>
+        <h1 class="text-xl font-bold text-white">AI Job Search & Application Agent</h1>
+        <p class="text-xs text-slate-400">Candidate: Gyan Prakash | Mode: <span class="text-emerald-400 font-semibold uppercase">{{ mode }}</span></p>
+      </div>
+      <div class="flex flex-wrap gap-2">
+        <button onclick="runAction('/api/pipeline/sync-sheets', 'Syncing from Google Sheets...')" class="px-3 py-1.5 rounded bg-slate-800 hover:bg-slate-700 text-xs font-medium border border-slate-700">Import Google Sheet</button>
+        <button onclick="runAction('/api/pipeline/discover', 'Discovering & scoring live jobs...')" class="px-3 py-1.5 rounded bg-indigo-600 hover:bg-indigo-500 text-xs font-medium">Discover Jobs</button>
+        <button onclick="runAction('/api/pipeline/push-sheets', 'Pushing unsynced jobs to Google Sheets...')" class="px-3 py-1.5 rounded bg-emerald-600 hover:bg-emerald-500 text-xs font-medium">Push to Sheet</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-7xl mx-auto px-4 py-6 space-y-6">
+    <div id="status-banner" class="hidden px-4 py-2 rounded bg-slate-800 border border-indigo-500/40 text-sm text-indigo-200"></div>
+
+    <!-- Metrics Grid -->
+    <section id="metrics-grid" class="grid grid-cols-2 sm:grid-cols-5 gap-3"></section>
+
+    <!-- Filters -->
+    <section class="bg-slate-900 border border-slate-800 rounded-lg p-4 flex flex-wrap gap-3 items-end">
+      <div>
+        <label class="block text-xs text-slate-400 mb-1">Company</label>
+        <input id="f-company" type="text" placeholder="e.g. Bloomreach" class="bg-slate-950 border border-slate-700 rounded px-2.5 py-1.5 text-sm w-40" />
+      </div>
+      <div>
+        <label class="block text-xs text-slate-400 mb-1">Role / Title</label>
+        <input id="f-title" type="text" placeholder="Full Stack, Java..." class="bg-slate-950 border border-slate-700 rounded px-2.5 py-1.5 text-sm w-44" />
+      </div>
+      <div>
+        <label class="block text-xs text-slate-400 mb-1">Portal</label>
+        <input id="f-portal" type="text" placeholder="Greenhouse, Naukri..." class="bg-slate-950 border border-slate-700 rounded px-2.5 py-1.5 text-sm w-36" />
+      </div>
+      <div>
+        <label class="block text-xs text-slate-400 mb-1">Status</label>
+        <select id="f-status" class="bg-slate-950 border border-slate-700 rounded px-2.5 py-1.5 text-sm">
+          <option value="">All</option>
+          <option value="Discovered">Discovered</option>
+          <option value="Shortlisted">Shortlisted</option>
+          <option value="Pending Approval">Pending Approval</option>
+          <option value="Applied">Applied</option>
+          <option value="Interview">Interview</option>
+          <option value="Failed">Failed</option>
+          <option value="Rejected">Rejected</option>
+        </select>
+      </div>
+      <div>
+        <label class="block text-xs text-slate-400 mb-1">Min Score</label>
+        <input id="f-score" type="number" min="0" max="100" placeholder="70" class="bg-slate-950 border border-slate-700 rounded px-2.5 py-1.5 text-sm w-20" />
+      </div>
+      <button onclick="loadJobs()" class="px-4 py-1.5 rounded bg-indigo-600 hover:bg-indigo-500 text-sm font-medium">Filter</button>
+    </section>
+
+    <!-- Jobs Table -->
+    <section class="bg-slate-900 border border-slate-800 rounded-lg overflow-hidden">
+      <div class="overflow-x-auto">
+        <table class="w-full text-left text-sm">
+          <thead class="bg-slate-800/70 text-slate-300 text-xs uppercase">
+            <tr>
+              <th class="px-3 py-2.5">Company</th>
+              <th class="px-3 py-2.5">Role</th>
+              <th class="px-3 py-2.5">Portal</th>
+              <th class="px-3 py-2.5">Location</th>
+              <th class="px-3 py-2.5">Score</th>
+              <th class="px-3 py-2.5">Status</th>
+              <th class="px-3 py-2.5">Actions</th>
+            </tr>
+          </thead>
+          <tbody id="jobs-tbody" class="divide-y divide-slate-800"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    function showBanner(msg) {
+      const el = document.getElementById('status-banner');
+      el.textContent = msg;
+      el.classList.remove('hidden');
+    }
+
+    async function runAction(url, label) {
+      showBanner(label);
+      try {
+        const res = await fetch(url, { method: 'POST' });
+        const data = await res.json();
+        showBanner(`${label} Done: ${JSON.stringify(data)}`);
+        await Promise.all([loadMetrics(), loadJobs()]);
+      } catch (e) {
+        showBanner(`Error: ${e.message}`);
+      }
+    }
+
+    async function loadMetrics() {
+      const m = await (await fetch('/api/metrics')).json();
+      const cards = [
+        ['Total Discovered', m.total_discovered, 'text-white'],
+        ['Matching (>=70)', m.matching_profile, 'text-indigo-400'],
+        ['Shortlisted', m.shortlisted, 'text-cyan-400'],
+        ['Pending Approval', m.pending_approval, 'text-amber-400'],
+        ['Applied', m.applied, 'text-emerald-400'],
+        ['Interviews', m.interviews, 'text-green-300'],
+        ['Failed', m.failed, 'text-rose-400'],
+        ['Rejected', m.rejected, 'text-slate-400'],
+        ['Recruiter Replies', m.recruiter_responses, 'text-purple-400'],
+        ['Avg Match Score', m.average_match_score, 'text-sky-400'],
+      ];
+      document.getElementById('metrics-grid').innerHTML = cards.map(([k, v, cls]) => `
+        <div class="bg-slate-900 border border-slate-800 rounded-lg p-3">
+          <div class="text-xs text-slate-400">${k}</div>
+          <div class="text-2xl font-bold ${cls}">${v}</div>
+        </div>
+      `).join('');
+    }
+
+    async function loadJobs() {
+      const params = new URLSearchParams();
+      const c = document.getElementById('f-company').value.trim();
+      const t = document.getElementById('f-title').value.trim();
+      const p = document.getElementById('f-portal').value.trim();
+      const s = document.getElementById('f-status').value;
+      const sc = document.getElementById('f-score').value;
+      if (c) params.set('company', c);
+      if (t) params.set('title', t);
+      if (p) params.set('portal', p);
+      if (s) params.set('status', s);
+      if (sc) params.set('min_score', sc);
+
+      const jobs = await (await fetch(`/api/jobs?${params.toString()}`)).json();
+      const tbody = document.getElementById('jobs-tbody');
+      tbody.innerHTML = jobs.map(j => `
+        <tr class="hover:bg-slate-800/40">
+          <td class="px-3 py-2.5 font-medium text-white">${j.company}</td>
+          <td class="px-3 py-2.5">
+            <a href="${j.job_url}" target="_blank" class="text-indigo-400 hover:underline">${j.title}</a>
+            <div class="text-xs text-slate-400 truncate max-w-xs">${j.primary_stack || ''}</div>
+          </td>
+          <td class="px-3 py-2.5 text-xs text-slate-300">${j.portal}</td>
+          <td class="px-3 py-2.5 text-xs text-slate-300">${j.location || '-'}</td>
+          <td class="px-3 py-2.5 font-semibold">${j.match_score} <span class="text-xs text-slate-400">(${j.match_label || ''})</span></td>
+          <td class="px-3 py-2.5"><span class="px-2 py-0.5 rounded text-xs bg-slate-800 border border-slate-700">${j.status}</span></td>
+          <td class="px-3 py-2.5 space-x-1 whitespace-nowrap">
+            ${j.status !== 'Applied' ? `<button onclick="runAction('/api/jobs/${j.id}/prepare', 'Preparing application for ${j.company}...')" class="px-2 py-1 rounded bg-slate-800 hover:bg-slate-700 text-xs">Prepare</button>` : ''}
+            ${j.status === 'Pending Approval' ? `<button onclick="runAction('/api/jobs/${j.id}/approve', 'Submitting approved application...')" class="px-2 py-1 rounded bg-emerald-600 hover:bg-emerald-500 text-xs">Approve & Apply</button>` : ''}
+          </td>
+        </tr>
+      `).join('');
+    }
+
+    loadMetrics();
+    loadJobs();
+  </script>
+</body>
+</html>

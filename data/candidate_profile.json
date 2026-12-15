@@ -1,0 +1,182 @@
+{
+  "full_name": "Gyan Prakash",
+  "phone": "+91 79850 79740",
+  "email": "codergyanprakash@gmail.com",
+  "linkedin": "https://www.linkedin.com/in/gyankaknowledge",
+  "portfolio": "https://gyanport.netlify.app",
+  "github": "https://github.com/aeromusgyan",
+  "current_designation": "Software Developer",
+  "experience": {
+    "total_hands_on_years": 4.5,
+    "industry_years": 3.75,
+    "summary": "Full Stack Software Engineer with 4.5+ years of hands-on experience (3.5+ years industry) building scalable, high-performance web applications."
+  },
+  "compensation_and_availability": {
+    "current_ctc_lpa": 5.5,
+    "expected_ctc_lpa": 12.0,
+    "expected_ctc_range_lpa": "10 - 14 LPA",
+    "notice_period_days": 30,
+    "notice_period_note": "30 Days (Negotiable / Early buyout if applicable)"
+  },
+  "skills": {
+    "languages": ["JavaScript (ES6+)", "TypeScript", "Java", "Dart", "HTML5", "CSS3", "SQL"],
+    "frontend": ["Angular 10-18+", "RxJS", "NgRx", "NgXS", "Ionic", "Flutter", "Tailwind CSS", "Bootstrap", "PWA"],
+    "backend": ["Node.js", "Express.js", "NestJS", "Spring Boot", "Prisma", "REST APIs", "GraphQL", "WebSockets", "Redis", "RabbitMQ", "Kafka"],
+    "databases": ["MySQL", "MongoDB", "Mongoose", "Firebase Realtime DB", "Firestore"],
+    "cloud_devops": ["AWS (EC2, SES, SNS)", "GCP (Cloud Functions)", "Firebase", "Docker", "Nginx", "CI/CD", "Jenkins"],
+    "tools_integrations": ["Git", "GitHub", "Jira", "Razorpay", "Stripe", "Google Maps API", "OpenAI API", "Gemini API"],
+    "methodologies": ["Agile (Scrum)", "SDLC", "Unit Testing", "Code Reviews", "RBAC"]
+  },
+  "work_experience": [
+    {
+      "role": "Software Developer",
+      "company": "Elite Mindz Pvt. Ltd.",
+      "location": "New Delhi, India",
+      "start_date": "March 2025",
+      "end_date": "Present",
+      "highlights": [
+        "Developing a SaaS-based ERP/CRM platform (Angular 18+, Spring Boot, Node.js, NestJS, MySQL, Redis, RabbitMQ) covering Expense Management, Procurement, HRMS, Sales CRM, RBAC, Travel, Warehouse, and Inventory.",
+        "Integrated AI features using OpenAI and Gemini APIs to automate document processing and reduce manual data entry.",
+        "Conducted client-side requirement gathering sessions, translating business needs into scalable technical specifications.",
+        "Architected multi-tenant RBAC system enabling fine-grained access control across 10+ enterprise modules."
+      ]
+    },
+    {
+      "role": "Full Stack Developer",
+      "company": "Getege EdTech Pvt. Ltd.",
+      "location": "Lucknow, India (Remote)",
+      "start_date": "June 2024",
+      "end_date": "Present",
+      "highlights": [
+        "Improved video streaming performance by 30% using HLS/M3U8 adaptive bitrate streaming on the e-learning platform.",
+        "Built scalable course delivery infrastructure supporting concurrent learners, integrated with AWS for media storage."
+      ]
+    },
+    {
+      "role": "Angular Developer",
+      "company": "Chaffer Business Solutions Pvt. Ltd.",
+      "location": "Lucknow, India",
+      "start_date": "January 2024",
+      "end_date": "March 2025",
+      "highlights": [
+        "Developed and maintained a travel booking platform (Flight, Bus, Hotel) using Angular 17+, Node.js, Express.js.",
+        "Optimized backend API pipelines with Node.js, achieving a 20% improvement in API response performance.",
+        "Integrated Razorpay Payment Gateway for recharge, utility bill payments with GST and fee handling.",
+        "Deployed production applications on AWS EC2 via Nginx, improving deployment efficiency and reducing downtime by 15%.",
+        "Integrated Google Maps API for live location tracking, reducing manual data entry by 25%.",
+        "Implemented NgXS state management to improve app scalability; mentored 3 interns in Angular best practices and code reviews.",
+        "Built MR and stock management admin panel using Angular 18+, Spring Boot, Node.js, MySQL and AWS."
+      ]
+    },
+    {
+      "role": "Full Stack Developer",
+      "company": "Oreation Technology Pvt. Ltd.",
+      "location": "Lucknow, India",
+      "start_date": "July 2023",
+      "end_date": "January 2024",
+      "highlights": [
+        "Contributed to production e-commerce platforms JustMyBikes and MedOneChemist (Angular, Spring Boot, MySQL, AWS).",
+        "Integrated REST API services and optimized cross-device user experience, increasing page load efficiency."
+      ]
+    },
+    {
+      "role": "Full Stack Developer Intern",
+      "company": "Infosys Springboard",
+      "location": "Remote",
+      "start_date": "January 2023",
+      "end_date": "May 2023",
+      "highlights": [
+        "Built an automated course scheduling system (Angular 13+, Spring Boot, MySQL, AWS) for large-scale educational workflows.",
+        "Designed admin dashboards with dynamic filters that reduced scheduling errors by 40%."
+      ]
+    }
+  ],
+  "projects": [
+    {
+      "name": "Mailbaba",
+      "stack": ["Angular", "Node.js", "Linux", "AWS", "Nginx"],
+      "url": "https://mailbaba.sciaku.com",
+      "summary": "Professional Email Hosting Platform for Modern Teams with analytics and customization dashboards deployed on Linux."
+    },
+    {
+      "name": "Splitra - Expense Manager Mobile App",
+      "stack": ["Flutter", "Firebase", "Spring Boot", "MySQL", "Admob"],
+      "url": "https://play.google.com/store/apps/details?id=com.splitra.sciaku",
+      "summary": "Cross-platform expense splitting app deployed on Google Play Store."
+    },
+    {
+      "name": "Sciaku - E-Learning Platform",
+      "stack": ["Angular", "Spring Boot", "MySQL", "Razorpay PG"],
+      "url": "https://www.sciaku.com/",
+      "summary": "Founded and built a 3-tier role-based learning platform (student/admin), increasing user engagement by 30%."
+    },
+    {
+      "name": "CRM Software",
+      "stack": ["Angular 18", "Node.js", "Prisma", "Tailwind CSS"],
+      "summary": "Full-featured CRM with lead tracking, pipeline management, and reporting dashboards."
+    },
+    {
+      "name": "BHU Bandish Editor",
+      "stack": ["Angular", "Tailwind CSS"],
+      "url": "https://bhubandish.netlify.app/",
+      "summary": "Web-based Indian classical music composition tool."
+    },
+    {
+      "name": "Rohami Gaming Platform",
+      "stack": ["Angular", "Ionic", "Spring Boot", "WebSockets"],
+      "summary": "Real-time multiplayer Ludo and color-prediction games using WebSockets."
+    }
+  ],
+  "education": [
+    {
+      "degree": "B.Tech in Computer Science & Engineering",
+      "institution": "Institute of Engineering and Technology, Lucknow (AKTU)",
+      "period": "Dec 2020 - Jun 2024",
+      "score": "CGPA: 7.55"
+    }
+  ],
+  "certifications_and_achievements": [
+    "Certified Angular Associate Developer -- Infosys Springboard",
+    "Data Analysis with Python -- Coursera",
+    "1st Place, CSE TechFest 2022",
+    "Deployed 5+ full-stack applications on live servers using AWS EC2 and Nginx",
+    "Published research paper: Autonome: A Centralized Platform for Comprehensive Project Management",
+    "Founder of Sciaku E-Learning Platform"
+  ],
+  "search_preferences": {
+    "target_roles": [
+      "Full Stack Developer",
+      "Full Stack Software Engineer",
+      "Software Developer",
+      "Java Developer",
+      "Backend Developer",
+      "Angular Developer",
+      "Node.js Developer",
+      "Spring Boot Developer",
+      "Full Stack AI Engineer"
+    ],
+    "preferred_technologies": [
+      "Java", "Spring Boot", "Angular", "Node.js", "NestJS",
+      "TypeScript", "JavaScript", "MySQL", "PostgreSQL",
+      "REST APIs", "Microservices", "AWS", "Docker", "Redis", "Kafka", "OpenAI API", "Gemini API"
+    ],
+    "employment_type": "Full-time",
+    "work_modes": ["Remote", "Hybrid", "On-site"],
+    "preferred_locations": [
+      "Delhi NCR", "New Delhi", "Noida", "Gurgaon", "Gurugram",
+      "Bengaluru", "Bangalore", "Hyderabad", "Pune", "Remote India", "Remote"
+    ],
+    "company_preferences": [
+      "Product-based companies",
+      "SaaS companies",
+      "Funded startups",
+      "AI and technology companies",
+      "Fintech companies",
+      "Enterprise software companies"
+    ],
+    "resume_files": {
+      "default": "e:/Practice/Jobs/Gyan_Prakash_Resume_v5.pdf",
+      "tex_source": "e:/Practice/Jobs/main.tex"
+    }
+  }
+}

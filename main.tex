@@ -1,0 +1,227 @@
+%-------------------------
+% ATS-Friendly Resume for Gyan Prakash
+% Targeting Google / Microsoft level roles
+% Compiler: pdflatex or xelatex
+%-------------------------
+
+\documentclass[letterpaper,10.5pt]{article}
+
+\usepackage{latexsym}
+\usepackage[empty]{fullpage}
+\usepackage{titlesec}
+\usepackage{marvosym}
+\usepackage[usenames,dvipsnames]{color}
+\usepackage{verbatim}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\usepackage{fancyhdr}
+\usepackage[english]{babel}
+\usepackage{tabularx}
+\usepackage{multicol}
+
+\input{glyphtounicode}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyfoot{}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0pt}
+
+% Adjust margins
+\addtolength{\oddsidemargin}{-0.5in}
+\addtolength{\evensidemargin}{-0.5in}
+\addtolength{\textwidth}{1in}
+\addtolength{\topmargin}{-0.5in}
+\addtolength{\textheight}{1.0in}
+
+\urlstyle{same}
+\raggedbottom
+\raggedright
+\setlength{\tabcolsep}{0in}
+
+% ATS: ensure PDF text is machine-readable
+\pdfgentounicode=1
+
+%--- Section Formatting ---
+\titleformat{\section}{
+  \vspace{-6pt}\scshape\raggedright\large\bfseries
+}{}{0em}{}[\color{black}\titlerule \vspace{-5pt}]
+
+%--- Custom Commands ---
+\newcommand{\resumeItem}[1]{
+  \item\small{#1 \vspace{-2pt}}
+}
+
+\newcommand{\resumeSubheading}[4]{
+  \vspace{-2pt}\item
+    \begin{tabular*}{0.97\textwidth}[t]{l@{\extracolsep{\fill}}r}
+      \textbf{#1} & \textbf{\small #2} \\
+      \textit{\small#3} & \textit{\small #4} \\
+    \end{tabular*}\vspace{-7pt}
+}
+
+\newcommand{\resumeProjectHeading}[2]{
+    \item
+    \begin{tabular*}{0.97\textwidth}{l@{\extracolsep{\fill}}r}
+      \small#1 & \textbf{\small #2} \\
+    \end{tabular*}\vspace{-7pt}
+}
+
+\newcommand{\resumeSubHeadingListStart}{\begin{itemize}[leftmargin=0.15in, label={}]}
+\newcommand{\resumeSubHeadingListEnd}{\end{itemize}}
+\newcommand{\resumeItemListStart}{\begin{itemize}[leftmargin=0.2in]}
+\newcommand{\resumeItemListEnd}{\end{itemize}\vspace{-5pt}}
+
+
+%===========================================
+\begin{document}
+
+%--- HEADER ---
+\begin{center}
+    {\Huge \scshape \textbf{Gyan Prakash}} \\ \vspace{4pt}
+    \small
+    \href{tel:+917985079740}{+91 79850 79740} \quad
+    \href{mailto:codergyanprakash@gmail.com}{codergyanprakash@gmail.com} \quad
+    \href{https://www.linkedin.com/in/gyankaknowledge}{linkedin.com/in/gyankaknowledge} \quad
+    \href{https://gyanport.netlify.app}{gyanport.netlify.app} \quad
+    \href{https://github.com/aeromusgyan}{GitHub}
+\end{center}
+\vspace{-6pt}
+
+%--- PROFESSIONAL SUMMARY ---
+\section{Professional Summary}
+Full Stack Software Engineer with \textbf{4.5+ years of hands-on experience} (3.5+ years industry) building scalable, high-performance web applications. Certified Angular Developer with expertise in \textbf{Angular, Spring Boot, Node.js, NestJS}, and cloud platforms (AWS, GCP, Firebase). Proven track record of \textbf{improving API performance by up to 30\%}, deploying 10+ production applications, and mentoring junior developers. Strong foundation in \textbf{Data Structures \& Algorithms} with experience across ERP, CRM, e-commerce, e-learning, and real-time gaming platforms.
+
+%--- TECHNICAL SKILLS ---
+\section{Technical Skills}
+\begin{itemize}[leftmargin=0.15in, label={}, itemsep=1pt]
+  \small{
+    \item \textbf{Languages:} JavaScript (ES6+), TypeScript, Java, Dart, HTML5, CSS3, SQL
+    \item \textbf{Frontend:} Angular 10--18+, RxJS, NgRx/NgXS, Ionic, Flutter, Tailwind CSS, Bootstrap, PWA
+    \item \textbf{Backend:} Node.js, Express.js, NestJS, Spring Boot, Prisma, REST APIs, GraphQL, WebSockets, Redis, RabbitMQ, Kafka
+    \item \textbf{Databases:} MySQL, MongoDB (Mongoose), Firebase Realtime DB / Firestore
+    \item \textbf{Cloud \& DevOps:} AWS (EC2, SES, SNS), GCP (Cloud Functions), Firebase, Docker, Nginx, CI/CD, Jenkins
+    \item \textbf{Tools \& Integrations:} Git/GitHub, Jira, Razorpay, Stripe, Google Maps API, OpenAI API, Gemini API
+    \item \textbf{Methodologies:} Agile (Scrum), SDLC, Unit Testing, Code Reviews, RBAC
+  }
+\end{itemize}
+\vspace{-4pt}
+
+%--- EXPERIENCE ---
+\section{Work Experience}
+\resumeSubHeadingListStart
+
+  \resumeSubheading
+    {Software Developer}{March 2025 -- Present}
+    {Elite Mindz Pvt. Ltd.}{New Delhi, India}
+  \resumeItemListStart
+    \resumeItem{Developing a \textbf{SaaS-based ERP/CRM platform} (Angular 18+, Spring Boot, Node.js, NestJS, MySQL, Redis, RabbitMQ) covering modules: Expense Management, Procurement, HRMS, Sales CRM, RBAC, Travel, Warehouse, and Inventory.}
+    \resumeItem{Integrated \textbf{AI features} using OpenAI and Gemini APIs to automate document processing and reduce manual data entry.}
+    \resumeItem{Conducted client-side requirement gathering sessions, translating business needs into scalable technical specifications.}
+    \resumeItem{Architected multi-tenant RBAC system enabling fine-grained access control across 10+ enterprise modules.}
+  \resumeItemListEnd
+
+  \resumeSubheading
+    {Full Stack Developer}{June 2024 -- Present}
+    {Getege EdTech Pvt. Ltd.}{Lucknow, India (Remote)}
+  \resumeItemListStart
+    \resumeItem{Improved \textbf{video streaming performance by 30\%} using HLS/M3U8 adaptive bitrate streaming on the e-learning platform.}
+    \resumeItem{Built scalable course delivery infrastructure supporting concurrent learners, integrated with AWS for media storage.}
+  \resumeItemListEnd
+
+  \resumeSubheading
+    {Angular Developer}{January 2024 -- March 2025}
+    {Chaffer Business Solutions Pvt. Ltd.}{Lucknow, India}
+  \resumeItemListStart
+    \resumeItem{Developed and maintained a \textbf{travel booking platform} (Flight, Bus, Hotel) using Angular 17+, Node.js, Express.js.}
+    \resumeItem{Optimized backend API pipelines with Node.js, achieving a \textbf{20\% improvement in API response performance}.}
+    \resumeItem{Integrated \textbf{Razorpay Payment Gateway} for recharge, utility bill payments with GST and fee handling.}
+    \resumeItem{Deployed production applications on \textbf{AWS EC2 via Nginx}, improving deployment efficiency and reducing downtime by 15\%.}
+    \resumeItem{Integrated \textbf{Google Maps API} for live location tracking, reducing manual data entry by 25\%.}
+    \resumeItem{Implemented \textbf{NgXS state management} to improve app scalability; mentored 3 interns in Angular best practices and code reviews.}
+    \resumeItem{Built MR and stock management admin panel using Angular 18+, Spring Boot, Node.js, MySQL and AWS.}
+  \resumeItemListEnd
+
+  \resumeSubheading
+    {Full Stack Developer}{July 2023 -- January 2024}
+    {Oreation Technology Pvt. Ltd.}{Lucknow, India}
+  \resumeItemListStart
+    \resumeItem{Contributed to production e-commerce platforms \textbf{JustMyBikes} and \textbf{MedOneChemist} (Angular, Spring Boot, MySQL, AWS).}
+    \resumeItem{Integrated REST API services and optimized cross-device user experience, increasing page load efficiency.}
+  \resumeItemListEnd
+
+  \resumeSubheading
+    {Full Stack Developer Intern}{January 2023 -- May 2023}
+    {Infosys Springboard}{Remote}
+  \resumeItemListStart
+    \resumeItem{Built an \textbf{automated course scheduling system} (Angular 13+, Spring Boot, MySQL, AWS) for large-scale educational workflows.}
+    \resumeItem{Designed admin dashboards with dynamic filters that \textbf{reduced scheduling errors by 40\%}.}
+  \resumeItemListEnd
+
+\resumeSubHeadingListEnd
+
+%--- PROJECTS ---
+\section{Key Projects}
+\resumeSubHeadingListStart
+
+  \resumeProjectHeading
+    {\textbf{Mailbaba} $|$ \emph{Angular, Nodejs, Linux, AWS, Nginx Server}}{\href{https://mailbaba.sciaku.com}{Link}}
+  \resumeItemListStart
+    \resumeItem{Built Professional Email Hosting Platform for Modern Teams.}
+    \resumeItem{Developed analytics and customization admin and customer dashboard; deployed on Linux Server}
+  \resumeItemListEnd
+
+  \resumeProjectHeading
+    {\textbf{Splitra -- Expense Manager Mobile App} $|$ \emph{Flutter, Firebase, Spring Boot, MySQL, Admob}}{\href{https://play.google.com/store/apps/details?id=com.splitra.sciaku}{Play Store}}
+  \resumeItemListStart
+    \resumeItem{Developed and deployed a cross-platform expense splitting app on Google Play Store using Flutter.}
+  \resumeItemListEnd
+  
+  \resumeProjectHeading
+    {\textbf{Sciaku -- E-Learning Platform} $|$ \emph{Angular, Spring Boot, MySQL, Razorpay PG}}{\href{https://www.sciaku.com/}{Founder}}
+  \resumeItemListStart
+    \resumeItem{Founded and built a 3-tier role-based learning platform (student/admin), increasing \textbf{user engagement by 30\%}.}
+    \resumeItem{Integrated Razorpay payment gateway, course management, quizzes, blogs, and automated email campaigns.}
+  \resumeItemListEnd
+
+  \resumeProjectHeading
+    {\textbf{CRM Software} $|$ \emph{Angular 18, Node.js, Prisma, Tailwind CSS}}{Freelance}
+  \resumeItemListStart
+    \resumeItem{Developed a full-featured CRM with lead tracking, pipeline management, and reporting dashboards from scratch.}
+  \resumeItemListEnd
+
+  \resumeProjectHeading
+    {\textbf{BHU Bandish Editor} $|$ \emph{Angular, Tailwind CSS}}{\href{https://bhubandish.netlify.app/}{Live}}
+  \resumeItemListStart
+    \resumeItem{Built a web-based Indian classical music composition tool; intuitive UX design \textbf{reduced user onboarding time by 100\%}.}
+  \resumeItemListEnd
+  
+  \resumeProjectHeading
+    {\textbf{Rohami Gaming Platform} $|$ \emph{Angular, Ionic, Spring Boot, WebSockets}}{Live}
+  \resumeItemListStart
+    \resumeItem{Built real-time multiplayer Ludo and color-prediction games using \textbf{WebSockets}, serving concurrent users with low latency.}
+    \resumeItem{Developed analytics and customization admin dashboard; deployed on Ionic for cross-platform mobile support.}
+  \resumeItemListEnd
+  
+\resumeSubHeadingListEnd
+
+%--- EDUCATION ---
+\section{Education}
+\resumeSubHeadingListStart
+  \resumeSubheading
+    {B.Tech in Computer Science \& Engineering}{Dec 2020 -- Jun 2024}
+    {Institute of Engineering and Technology, Lucknow (AKTU)}{CGPA: 7.55}
+\resumeSubHeadingListEnd
+
+%--- CERTIFICATIONS & ACHIEVEMENTS ---
+\section{Certifications \& Achievements}
+\resumeItemListStart
+  \resumeItem{\textbf{Certified Angular Associate Developer} -- Infosys Springboard}
+  \resumeItem{\textbf{Data Analysis with Python} -- Coursera}
+  \resumeItem{\textbf{1st Place, CSE TechFest 2022} -- Led team to build reactive registration system with advanced form validation.}
+  \resumeItem{Successfully \textbf{deployed 5+ full-stack applications} on live servers using AWS EC2 and Nginx.}
+  \resumeItem{Published research paper: \textbf{``Autonome: A Centralized Platform for Comprehensive Project Management''}}
+  \resumeItem{Founder of \textbf{Sciaku E-Learning Platform} -- built from 0 to a production system.}
+\resumeItemListEnd
+
+\end{document}
