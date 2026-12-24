@@ -46,14 +46,18 @@ Use these exact verified values across all portals and outreach replies:
 4. **Jobs Reach Out / Follow-Up Messaging**:
    - Check `/messaging/` and newly accepted connections (`My Network -> Connections -> Recently added`).
    - Send a concise 3–4 line pitch referencing the exact applied job title/URL, relevant project/impact (`20–30%` API speedup, multi-tenant RBAC ERP, OpenAI/Gemini automation), `30 days` notice, and portfolio (`https://gyanport.netlify.app`). Log outreach date & reply status in `Networking`.
+5. **LinkedIn Content Publishing (Telegram Approval-Gated)**:
+   - Never publish a LinkedIn post without explicit user approval via Telegram (`@gyan_job_agent_bot` via `notification_agent.send_telegram` + `getUpdates`) or chat.
+   - Ground every post strictly in verified projects/metrics from `data/candidate_profile.json` across 6 high-ROI categories (1: Architecture & Performance Case Studies, 2: AI & Automation ROI, 3: Build-in-Public Product Showcases, 4: Practical Code & Engineering Tips, 5: 0-to-1 MVP & Freelance Problem-Solution, 6: Engineering Lessons & Availability Signals).
+   - Attach a clean `1200×675` visual (via `image-generator` or Playwright HTML-to-PNG fallback staged in `browser_sandbox/uploads/`), verify live post URL on feed, and send confirmation link to Telegram.
 
-### Cutshort (`https://cutshort.io`) — Profile, Apply & Message Reply Flow
+### Cutshort (`https://cutshort.io`) — Profile, Notifications, Invites, Apply & Message Reply Flow
 1. **Profile (`/profile/candidate-dashboard` & edit signal)**: Maintain `4 years` exp, `5.5 LPA` current, `12 LPA` expected, `30 days` notice, priority cities + Remote, and full skill tags. Note Cloudflare Turnstile may block automated resume PDF upload (`TurnstileError 300030`) — continue with existing resume and alert user if manual upload is needed.
-2. **Job Apply (`/profile/all-jobs` & `/jobs`)**: Apply to strong matches (`Apply to this job`) and verify `View conversation`.
-3. **Message Reply Flow (`/profile/conversations` or `View conversation`)**:
-   - At the start and end of every Cutshort run, scan active/unread conversation threads for recruiter messages, screening questions, or interview scheduling requests.
-   - Reply promptly & accurately using verified defaults (`Current CTC: 5.5 LPA`, `Expected CTC: 12 LPA`, `Notice Period: 30 days`, `Phone: +91 79850 79740`, `Email: codergyanprakash@gmail.com`, plus tailored role fit from `cover_letters/`).
-   - If a recruiter asks for an interview slot, calendar confirmation, or a call outside verified parameters, notify the user immediately (chat + Telegram alert) and update `Applications` (`Status: Recruiter Replied / Interview`) & `Networking`.
+2. **Pending Job Notifications (Bell Icon / Alerts)**: Check Cutshort notifications first for any pending/invited job alerts and apply/fill matching ones immediately.
+3. **Messages — Invited by Companies (`/profile/candidate-conversations`)**: Check the **"Invited by companies"** section, review each invitation against Gyan's stack/location/CTC, accept & reply to matching invites with verified defaults, and skip clear mismatches (log status).
+4. **Messages — Applied Awaiting Decision (`/profile/candidate-conversations`)**: Go through the **"Applied awaiting decision"** threads below it; answer any unanswered recruiter messages, screening questions, or follow-ups using verified defaults (`Current CTC: 5.5 LPA`, `Expected CTC: 12 LPA`, `Notice Period: 30 days`, `Phone: +91 79850 79740`, `Email: codergyanprakash@gmail.com`, plus tailored role fit from `cover_letters/`).
+5. **Job Apply (`/profile/all-jobs` & `/jobs`)**: Apply to strong matches (`Apply to this job`) and verify `View conversation`.
+6. **Interview / Callback Escalation**: If a recruiter asks for an interview slot, calendar confirmation, or a call outside verified parameters, notify the user immediately (chat + Telegram alert) and update `Applications` (`Status: Recruiter Replied / Interview`) & `Networking`.
 
 ### Wellfound (`https://wellfound.com`) — Startup & Remote Apply Flow
 1. **Profile Check (`/profile`)**: Ensure Gyan's role (`Full Stack Engineer`), experience (`3.5+ yrs`), locations (`Bengaluru`, `Delhi NCR`, `Pune`, `Hyderabad`, `Chennai`, `Remote`), salary expectation (`12 LPA` / USD equivalent for remote), `30 days` notice, LinkedIn/GitHub/Portfolio URLs, and tailored PDF resume are up to date.
